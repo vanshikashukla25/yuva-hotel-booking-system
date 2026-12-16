@@ -1,17 +1,18 @@
 # KAD Stays – Full Stack Hotel Booking & Enquiry Management System
 
-A full-stack hotel booking web application developed as part of the **Yuvaa Internship Program 2026**. KAD Stays provides users with a platform to explore hotels, create accounts, make bookings, and manage their reservations. It also includes role-based access control for administrative hotel management.
+KAD Stays is a full-stack hotel booking web application developed as part of the **Yuvaa Internship Program 2026**. The platform allows users to explore hotels, create accounts, make bookings and manage their reservations. It also provides role-based access control for administrative hotel management.
+
+The project is built using React.js, Node.js, Express.js and PostgreSQL, with Prisma ORM for database operations.
 
 ## Project Overview
 
-KAD Stays is designed to simplify the hotel discovery and booking process through a user-friendly interface and a structured backend system.
+The main objective of KAD Stays is to provide a simple and user-friendly hotel booking experience through a modern web application.
 
-The application connects a React-based frontend with a Node.js and Express backend, using PostgreSQL as the database through Prisma ORM.
+The application follows a client-server architecture in which the React frontend communicates with the Express backend through REST APIs. User, hotel and booking information is stored in a PostgreSQL database hosted on Supabase.
 
 ## Features
 
 ### 1. User Authentication
-
 - User registration and login.
 - Secure password hashing using bcrypt.
 - JWT-based authentication.
@@ -20,133 +21,137 @@ The application connects a React-based frontend with a Node.js and Express backe
 - Role-based access control.
 
 ### 2. Hotel Management
-
-- View available hotels.
-- Display hotel information, including name, location, description, images, price and rating.
+- Display available hotels.
+- View hotel details.
+- Display hotel name, location, description, image, price and rating.
 - Retrieve hotel records from the database.
 - Admin-only hotel creation.
 - Admin-only hotel updating and deletion.
 - Input validation for hotel management operations.
 
 ### 3. Booking Management
-
 - Create hotel bookings.
 - Select check-in and check-out dates.
 - Specify the number of guests.
-- Calculate the booking price.
-- Store booking information in the database.
-- View personal bookings.
-- Manage booking records through authenticated APIs.
+- Calculate booking prices.
+- Store booking details in the database.
+- View personal booking history.
 
 ### 4. Admin Access Control
-
 - Separate Guest and Admin roles.
-- Guests can access permitted booking features.
-- Only authenticated administrators can perform hotel management operations.
-- Unauthorized requests receive appropriate HTTP error responses.
+- Authentication middleware for protected routes.
+- Admin authorization middleware.
+- Guests cannot perform administrative hotel management operations.
+- Unauthorized requests receive appropriate HTTP responses.
 
 ### 5. Database Management
-
 - PostgreSQL database hosted on Supabase.
-- Prisma ORM for database operations.
-- Relational data models for Users, Hotels and Bookings.
+- Prisma ORM for database queries.
+- Relational database models.
 - UUID-based record identification.
-- Automatic creation timestamps.
+- Automatic timestamps for records.
+- User, Hotel and Booking relationships.
 
 ### 6. Backend API
-
 - RESTful API architecture.
 - Express.js routing.
 - JSON request and response handling.
-- Centralized authentication middleware.
-- Error handling and HTTP status codes.
+- Authentication and authorization middleware.
+- Input validation.
+- Error handling.
 - Database connectivity testing endpoint.
 
 ## Technology Stack
 
-| Layer             | Technologies              |
-| ----------------- | ------------------------- |
-| Frontend          | React.js, JavaScript, CSS |
-| Backend           | Node.js, Express.js       |
-| Database          | PostgreSQL                |
-| Database ORM      | Prisma                    |
-| Authentication    | JSON Web Token (JWT)      |
-| Password Security | bcrypt                    |
-| Database Hosting  | Supabase                  |
-| API Testing       | Postman                   |
-| Version Control   | Git and GitHub            |
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JSON Web Token (JWT) |
+| Password Security | bcrypt |
+| Database Hosting | Supabase |
+| API Testing | Postman |
+| Version Control | Git and GitHub |
 
 ## Project Architecture
 
-The application follows a client-server architecture.
+KAD Stays follows a client-server architecture.
 
-1. **Frontend:** React provides the user interface and communicates with backend APIs.
-2. **Backend:** Express.js handles API requests, authentication, authorization and business logic.
-3. **Database:** PostgreSQL stores user, hotel and booking information.
-4. **ORM:** Prisma manages database queries and model relationships.
+- **Frontend:** React.js provides the user interface and communicates with backend APIs.
+- **Backend:** Node.js and Express.js handle API requests, authentication, authorization and application logic.
+- **Database:** PostgreSQL stores user, hotel and booking information.
+- **ORM:** Prisma manages database operations and relationships.
 
 ### Application Flow
 
 ```text
-             USER
-               |
-               v
-       REACT FRONTEND
-               |
-               v
-       EXPRESS BACKEND
-               |
-       +-------+-------+
-       |               |
-       v               v
- AUTHENTICATION    API ROUTES
-       |               |
-       +-------+-------+
-               |
-               v
-          PRISMA ORM
-               |
-               v
-       POSTGRESQL DATABASE
-          (SUPABASE)
+                  USER
+                    |
+                    v
+             REACT FRONTEND
+                    |
+                    v
+             EXPRESS BACKEND
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+   AUTHENTICATION         API ROUTES
+          |                   |
+          +---------+---------+
+                    |
+                    v
+                PRISMA ORM
+                    |
+                    v
+             POSTGRESQL
+               SUPABASE
 ```
 
-## Database Models
+## Database Design
 
-The project uses the following main database entities:
+The project uses three main database models.
 
-### User
+### User Model
 
-- id
-- name
-- email
-- password
-- role
-- createdAt
-- updatedAt
+| Field | Description |
+|---|---|
+| id | Unique user identifier |
+| name | User name |
+| email | Unique email address |
+| password | Hashed password |
+| role | User role (GUEST/ADMIN) |
+| createdAt | Account creation time |
+| updatedAt | Last update time |
 
-### Hotel
+### Hotel Model
 
-- id
-- name
-- location
-- description
-- imageUrl
-- pricePerNight
-- rating
-- createdAt
+| Field | Description |
+|---|---|
+| id | Unique hotel identifier |
+| name | Hotel name |
+| location | Hotel location |
+| description | Hotel description |
+| imageUrl | Hotel image URL |
+| pricePerNight | Price per night |
+| rating | Hotel rating |
+| createdAt | Record creation time |
 
-### Booking
+### Booking Model
 
-- id
-- userId
-- hotelId
-- checkIn
-- checkOut
-- guests
-- totalPrice
-- status
-- createdAt
+| Field | Description |
+|---|---|
+| id | Unique booking identifier |
+| userId | Associated user ID |
+| hotelId | Associated hotel ID |
+| checkIn | Check-in date |
+| checkOut | Check-out date |
+| guests | Number of guests |
+| totalPrice | Total booking price |
+| status | Booking status |
+| createdAt | Booking creation time |
 
 ### Database Relationships
 
@@ -156,32 +161,44 @@ The project uses the following main database entities:
 
 ## API Endpoints
 
-Base URL: `http://localhost:5000`
+Base URL:
+
+```text
+http://localhost:5000
+```
 
 ### Authentication APIs
 
-| Method | Endpoint             | Description         |
-| ------ | -------------------- | ------------------- |
-| POST   | `/api/auth/register` | Register a new user |
-| POST   | `/api/auth/login`    | Login user          |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login to an account |
 
 ### Hotel APIs
 
-| Method | Endpoint          | Description    | Access |
-| ------ | ----------------- | -------------- | ------ |
-| GET    | `/api/hotels`     | Get all hotels | Public |
-| POST   | `/api/hotels`     | Add a hotel    | Admin  |
-| PUT    | `/api/hotels/:id` | Update a hotel | Admin  |
-| DELETE | `/api/hotels/:id` | Delete a hotel | Admin  |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/api/hotels` | Get all hotels | Public |
+| POST | `/api/hotels` | Add a new hotel | Admin |
+| PUT | `/api/hotels/:id` | Update hotel details | Admin |
+| DELETE | `/api/hotels/:id` | Delete a hotel | Admin |
 
 ### Booking APIs
 
-| Method | Endpoint                    | Description            |
-| ------ | --------------------------- | ---------------------- |
-| POST   | `/api/bookings`             | Create a booking       |
-| GET    | `/api/bookings/my-bookings` | View personal bookings |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/bookings` | Create a hotel booking |
+| GET | `/api/bookings/my-bookings` | View personal bookings |
 
-*Note: Protected endpoints require a valid JWT access token in the Authorization header. Check the backend route files for the exact request fields and additional endpoints.*
+### Utility APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend welcome message |
+| GET | `/api/health` | Check server status |
+| GET | `/api/db-test` | Check database connectivity |
+
+**Note:** Protected API endpoints require a valid JWT token in the Authorization header. Administrative hotel management endpoints require an authenticated ADMIN account.
 
 ## Project Structure
 
@@ -191,25 +208,29 @@ yuva-hotel-booking-system/
 ├── backend/
 │   ├── lib/
 │   │   └── prisma.js
+│   │
 │   ├── middleware/
 │   │   ├── authMiddleware.js
 │   │   └── adminMiddleware.js
+│   │
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   ├── hotelRoutes.js
 │   │   └── bookingRoutes.js
+│   │
 │   ├── prisma/
 │   │   └── schema.prisma
+│   │
 │   ├── server.js
 │   ├── package.json
-│   └── .env
+│   └── .env.example
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── ...
-│   ├── public/
 │   └── package.json
 │
 ├── postman/
@@ -239,12 +260,19 @@ cd yuva-hotel-booking-system
 
 ### 2. Backend Setup
 
+Navigate to the backend directory:
+
 ```bash
 cd backend
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-Create a `.env` file inside the backend directory:
+Create a `.env` file inside the backend directory with the following configuration:
 
 ```env
 PORT=5000
@@ -253,112 +281,134 @@ DATABASE_URL=your_database_connection_url
 DIRECT_URL=your_direct_database_connection_url
 ```
 
-Replace the placeholder values with your actual credentials. Never commit `.env` files or database passwords to GitHub.
+Replace the placeholder values with your actual configuration.
+
+**Important:** Never upload your `.env` file, database passwords or JWT secrets to GitHub.
 
 ### 3. Database Setup
 
-Configure your PostgreSQL database in Supabase and provide the required connection strings.
-
-Run Prisma commands from the backend directory:
+- Create a PostgreSQL database using Supabase.
+- Configure the database connection strings.
+- Run the Prisma client generation command:
 
 ```bash
 npx prisma generate
 ```
 
-To apply existing migrations to a fresh database:
+Apply existing database migrations:
 
 ```bash
 npx prisma migrate deploy
 ```
 
-### 4. Start Backend
+### 4. Start the Backend
 
 ```bash
 npm run dev
 ```
 
-Backend URL:
+Backend runs at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
 ### 5. Frontend Setup
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Frontend URL:
+Frontend runs at:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
 ## API Testing
 
 Postman can be used to test the backend APIs.
 
-Important testing scenarios:
+Important testing scenarios include:
 
 - Register a new guest account.
-- Login and obtain an authentication token.
+- Login using registered credentials.
 - Retrieve the hotel list.
 - Create a booking using an authenticated account.
-- Retrieve personal bookings.
-- Attempt hotel creation without a token.
-- Attempt hotel creation with a guest token.
+- View personal bookings.
+- Attempt hotel creation without an authentication token.
+- Attempt hotel creation using a guest token.
 - Verify that an administrator can access hotel management operations.
 
 ## Security Measures
 
-- Passwords are hashed before being stored.
-- JWT authentication protects private API routes.
+- Passwords are hashed using bcrypt before being stored.
+- JWT authentication is used to protect private API routes.
 - Role-based middleware restricts administrative operations.
-- Backend validation is used for hotel management requests.
+- Backend validation is applied to hotel management requests.
 - Environment variables are used for sensitive configuration.
-- Database access is handled through Prisma ORM.
+- Database operations are handled using Prisma ORM.
 
 ## Future Enhancements
 
-The following features can be added to extend the system:
+The following features can be considered for future development:
 
 - Advanced hotel search and filtering.
 - Room availability and inventory management.
 - Booking cancellation and status management.
-- Admin analytics dashboard with occupancy, ADR and RevPAR.
+- Admin analytics dashboard.
+- Occupancy rate, Average Daily Rate (ADR) and Revenue per Available Room (RevPAR) reports.
 - Email notifications for booking confirmations.
 - Refresh-token rotation and revocation.
-- Image upload functionality.
+- Hotel image upload functionality.
 - Automated unit and API testing.
 - GitHub Actions CI/CD pipeline.
 - Production deployment and performance optimization.
 
 ## Learning Outcomes
 
-Through this project, I gained practical experience in:
+Working on KAD Stays provided practical experience in:
 
-- Building a full-stack web application.
-- Developing REST APIs using Express.js.
-- Connecting a React frontend to a backend.
+- Full-stack web application development.
+- Building REST APIs using Express.js.
+- Connecting React frontend applications with backend services.
 - Working with PostgreSQL and Prisma ORM.
 - Implementing JWT-based authentication.
 - Understanding role-based authorization.
 - Managing relational database models.
 - Testing APIs using Postman.
 - Using Git and GitHub for version control.
+- Understanding frontend and backend integration.
 
 ## Project Information
 
 **Project Name:** KAD Stays
-**Program:** Yuva Internship 2026
+
+**Program:** Yuvaa Internship 2026
+
 **Project Type:** Full Stack Web Development
+
 **Developer:** Vanshika Shukla
 
-## Repository
+## GitHub Repository
 
-[GitHub – KAD Stays](https://github.com/vanshikashukla25/yuva-hotel-booking-system)
+[ KAD Stays – GitHub Repository](https://github.com/vanshikashukla25/yuva-hotel-booking-system)
 
 ---
 
-*Developed as an internship project to demonstrate practical full-stack web development skills and real-world application architecture.*
+Developed as part of the Yuvaa Internship Program 2026 to gain practical experience in full-stack web development and real-world application development.
+
